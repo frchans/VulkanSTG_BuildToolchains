@@ -10,19 +10,39 @@
 #
 cmake_minimum_required(VERSION 3.21)
 
+# ---------------------------------------------------------------------------
+# Version
+# ---------------------------------------------------------------------------
+# Single source of truth: edit this one string. The numeric x.y.z part feeds
+# project(VERSION ...), SOVERSION and the package version file; the full string
+# is written to the generated version.hpp (printed by `vstg version`).
+set(VSTG_TOOLCHAINS_VERSION_STRING "Release 26.12.100")
+
+string(REGEX MATCH "[0-9]+\\.[0-9]+(\\.[0-9]+)?" VSTG_TOOLCHAINS_VERSION_NUMERIC
+        "${VSTG_TOOLCHAINS_VERSION_STRING}")
+if (NOT VSTG_TOOLCHAINS_VERSION_NUMERIC)
+    message(FATAL_ERROR
+            "VSTG_TOOLCHAINS_VERSION_STRING contains no numeric x.y.z version: "
+            "'${VSTG_TOOLCHAINS_VERSION_STRING}'")
+endif ()
+
 project(vstg_toolchains
-        VERSION 2.0.0
+        VERSION ${VSTG_TOOLCHAINS_VERSION_NUMERIC}
         DESCRIPTION "Reusable C++17 build toolchains (packer, validator, replay inspector, shader compiler, project generator) for Vulkan STG content"
         HOMEPAGE_URL "https://github.com/frchans/VulkanSTG_BuildToolchains"
         LANGUAGES CXX)
 
 # ---------------------------------------------------------------------------
-# Version
+# Version variables consumed by the generated header
 # ---------------------------------------------------------------------------
 set(VSTG_TOOLCHAINS_VERSION "${PROJECT_VERSION}")
 set(VSTG_TOOLCHAINS_VERSION_MAJOR "${PROJECT_VERSION_MAJOR}")
 set(VSTG_TOOLCHAINS_VERSION_MINOR "${PROJECT_VERSION_MINOR}")
 set(VSTG_TOOLCHAINS_VERSION_PATCH "${PROJECT_VERSION_PATCH}")
+if (NOT PROJECT_IS_TOP_LEVEL)
+    # The embedding superproject shows this in Help > About.
+    set(VSTG_TOOLCHAIN_VERSION "${VSTG_TOOLCHAINS_VERSION_STRING}" PARENT_SCOPE)
+endif ()
 
 # ---------------------------------------------------------------------------
 # Language settings
@@ -213,7 +233,7 @@ endif ()
 # Summary
 # ---------------------------------------------------------------------------
 if (PROJECT_IS_TOP_LEVEL)
-    message(STATUS "vstg_toolchains ${PROJECT_VERSION}")
+    message(STATUS "vstg_toolchains ${VSTG_TOOLCHAINS_VERSION_STRING} (numeric ${PROJECT_VERSION})")
     message(STATUS "  build CLI:    ${VSTG_TOOLCHAINS_BUILD_CLI}")
     message(STATUS "  build tests:  ${VSTG_TOOLCHAINS_BUILD_TESTS}")
     message(STATUS "  install:      ${VSTG_TOOLCHAINS_INSTALL}")

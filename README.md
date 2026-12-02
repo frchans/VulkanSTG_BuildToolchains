@@ -22,7 +22,7 @@ build time, and it needs no GUI, network or external process library.
 * **CMake project:** `vstg_toolchains`
 * **Library target:** `vstg_toolchains` (exported as `vstg::toolchains`)
 * **CLI:** `vstg`
-* **Version:** 2.0.0 (`VSTG_TOOLCHAINS_VERSION`)
+* **Version:** Release 26.12.100 (`VSTG_TOOLCHAINS_VERSION_STRING`)
 * **Formats:** content schema **v2** (reads v1), `.vstgpack` v1,
   `.vstgreplay` v1, project manifest v1 (`project.vstg.json`)
 * **License:** MIT (see [LICENSE](LICENSE))
