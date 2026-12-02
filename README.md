@@ -1,7 +1,10 @@
-> **This component is embedded in [VulkanSTG_Designer](../) 2.0.**
-> The Designer builds it as part of one superproject and links it directly;
-> see [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) and
-> [docs/OPERATION_MANUAL.md](../docs/OPERATION_MANUAL.md) for the current design.
+> **This is the standalone repository of the VulkanSTG build toolchain 2.0.**
+> [VulkanSTG_Designer](https://github.com/frchans/VulkanSTG_Designer) consumes it
+> as a git submodule and links it directly. The design documents live in the
+> Designer repository:
+> [docs/ARCHITECTURE.md](https://github.com/frchans/VulkanSTG_Designer/blob/main/docs/ARCHITECTURE.md)
+> and
+> [docs/OPERATION_MANUAL.md](https://github.com/frchans/VulkanSTG_Designer/blob/main/docs/OPERATION_MANUAL.md).
 
 # VulkanSTG_Designer toolchain — `vstg`
 
@@ -81,11 +84,10 @@ compiler, CMake and (recommended) Ninja — all provided by the Designer.
 
 ## Build and test
 
-Ninja is recommended but any CMake generator works. From the repository this
-toolchain lives in (`VulkanSTG_Designer/toolchain`):
+Ninja is recommended but any CMake generator works. From this repository:
 
 ```sh
-cmake -S toolchain -B /tmp/vstg_tc_build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B /tmp/vstg_tc_build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 cmake --build /tmp/vstg_tc_build
 ctest --test-dir /tmp/vstg_tc_build --output-on-failure
 ```

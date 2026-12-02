@@ -13,7 +13,7 @@ cmake_minimum_required(VERSION 3.21)
 project(vstg_toolchains
         VERSION 2.0.0
         DESCRIPTION "Reusable C++17 build toolchains (packer, validator, replay inspector, shader compiler, project generator) for Vulkan STG content"
-        HOMEPAGE_URL "https://github.com/vulkan-stg/VulkanSTG_Designer"
+        HOMEPAGE_URL "https://github.com/frchans/VulkanSTG_BuildToolchains"
         LANGUAGES CXX)
 
 # ---------------------------------------------------------------------------
