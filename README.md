@@ -27,6 +27,11 @@ build time, and it needs no GUI, network or external process library.
   `.vstgreplay` v1, project manifest v1 (`project.vstg.json`)
 * **License:** MIT (see [LICENSE](LICENSE))
 
+**Code guide:** [docs/CODE_GUIDE.zh-CN.md](docs/CODE_GUIDE.zh-CN.md) (中文) and
+[docs/CODE_GUIDE.en.md](docs/CODE_GUIDE.en.md) (English) walk through every
+source file in this repository from zero — architecture, CLI, validator, binary
+formats, project generator and tests.
+
 The content schema is defined by the engine's
 `engine/include/vstg/data/Types.hpp`; the content directory layout is documented
 in `engine/include/vstg/data/ContentDatabase.hpp`. This tool validates and
